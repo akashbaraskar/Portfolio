@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Akash Baraskar | MERN Stack Developer & Software Engineer</title>
+    <meta name="title" content="Akash Baraskar | MERN Stack Developer & Software Engineer" />
+    <meta name="description" content="Computer Science engineering student specializing in MERN Stack development. Building responsive web applications with React, Node.js, Express, and MongoDB. Open to internships and software development opportunities." />
+    <meta name="author" content="Akash Baraskar" />
+    <meta name="keywords" content="Akash Baraskar, MERN Stack Developer, React Developer, Node.js, MongoDB, Full Stack Developer, Software Engineer, Portfolio" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Akash Baraskar | MERN Stack Developer" />
+    <meta property="og:description" content="Computer Science engineering student building modern web applications with the MERN stack. Explore my projects and get in touch." />
+    <meta property="og:image" content="/og-image.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Akash Baraskar | MERN Stack Developer" />
+    <meta property="twitter:description" content="Computer Science engineering student building modern web applications with the MERN stack." />
+    
+    <!-- Prevent theme flash -->
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('portfolio-theme');
+          if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          } else if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            // Respect system preference on first visit
+            if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+              document.documentElement.classList.remove('dark');
+              document.documentElement.classList.add('light');
+            } else {
+              document.documentElement.classList.add('dark');
+            }
+          }
+        } catch(e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    
+    <!-- Favicon (SVG monogram) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

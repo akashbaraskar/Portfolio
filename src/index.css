@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Custom base styles ===== */
+@layer base {
+  :root {
+    --scrollbar-width: 6px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 transparent;
+  }
+
+  html::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+  }
+  html::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  html::-webkit-scrollbar-thumb {
+    background-color: #6366f1;
+    border-radius: 3px;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+  }
+
+  /* Dark mode body */
+  .dark body, .dark {
+    @apply bg-dark-bg text-dark-text;
+  }
+
+  /* Light mode body */
+  .light body, html:not(.dark) body {
+    @apply bg-light-bg text-light-text;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.3);
+    color: inherit;
+  }
+
+  /* Keep browser autofill styling consistent with dark/light theme */
+  .dark input:-webkit-autofill,
+  .dark input:-webkit-autofill:hover,
+  .dark input:-webkit-autofill:focus,
+  .dark textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #111118 inset;
+    -webkit-text-fill-color: #e2e8f0;
+    caret-color: #e2e8f0;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  html:not(.dark) input:-webkit-autofill,
+  html:not(.dark) input:-webkit-autofill:hover,
+  html:not(.dark) input:-webkit-autofill:focus,
+  html:not(.dark) textarea:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    -webkit-text-fill-color: #0f172a;
+    caret-color: #0f172a;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+/* ===== Dark mode base ===== */
+.dark {
+  background-color: #0a0a0f;
+  color: #e2e8f0;
+}
+
+/* ===== Light mode base ===== */
+html:not(.dark) {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* ===== Custom component styles ===== */
+@layer components {
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section heading */
+  .section-label {
+    @apply text-accent font-mono text-xs sm:text-sm font-medium tracking-widest uppercase mb-2 flex items-center gap-2;
+  }
+
+  .section-title {
+    @apply text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight;
+  }
+
+  /* Glass card */
+  .glass-card {
+    @apply rounded-2xl border backdrop-blur-sm;
+    background: rgba(22, 22, 31, 0.6);
+    border-color: rgba(30, 30, 46, 0.8);
+  }
+
+  html:not(.dark) .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(226, 232, 240, 0.8);
+  }
+
+  /* Skill pill */
+  .skill-pill {
+    @apply px-3 py-1.5 rounded-lg text-sm font-medium border transition-all duration-200;
+  }
+
+  .dark .skill-pill {
+    @apply bg-dark-card border-dark-border text-dark-text hover:border-accent/50 hover:text-accent;
+  }
+
+  html:not(.dark) .skill-pill {
+    @apply bg-light-card border-light-border text-light-text hover:border-accent/50 hover:text-accent;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(99, 102, 241, 0.45);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm border transition-all duration-200;
+  }
+
+  .dark .btn-secondary {
+    @apply border-dark-border text-dark-text hover:border-accent/50 hover:text-accent bg-dark-card;
+  }
+
+  html:not(.dark) .btn-secondary {
+    @apply border-light-border text-light-text hover:border-accent/50 hover:text-accent bg-light-surface;
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply relative text-sm font-medium transition-colors duration-200;
+  }
+
+  .dark .nav-link {
+    @apply text-dark-muted hover:text-dark-text;
+  }
+
+  html:not(.dark) .nav-link {
+    @apply text-light-muted hover:text-light-text;
+  }
+
+  .nav-link.active {
+    @apply text-accent;
+  }
+
+  /* Tag badge */
+  .tag-badge {
+    @apply px-2.5 py-1 rounded-md text-xs font-medium;
+    background: rgba(99, 102, 241, 0.1);
+    color: #818cf8;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #6366f1 0%, #818cf8 50%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Mono code text */
+  .code-text {
+    @apply font-mono text-accent;
+  }
+}
+
+/* ===== Utility styles ===== */
+@layer utilities {
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *:not(.loading-spinner),
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .loading-spinner {
+    animation: spin 0.75s linear infinite !important;
+  }
+
+  /* Focus visible styles */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+
+  .dark .focus-ring {
+    @apply focus-visible:ring-offset-dark-bg;
+  }
+
+  html:not(.dark) .focus-ring {
+    @apply focus-visible:ring-offset-light-bg;
+  }
+
+  /* Custom scrollbar for containers */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+  }
+
+  /* Grid dot background */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Glow effect */
+  .accent-glow {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.15);
+  }
+
+  /* Subtle border gradient */
+  .border-gradient {
+    border: 1px solid transparent;
+    background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+                linear-gradient(135deg, rgba(99, 102, 241, 0.4), transparent 50%, rgba(99, 102, 241, 0.1)) border-box;
+  }
+}
+
+/* ===== Scroll progress bar ===== */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #818cf8, #a78bfa);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ===== Typing animation cursor ===== */
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background-color: #6366f1;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: typingCursor 1s step-end infinite;
+}
+
+/* ===== Section reveal animation ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Card hover glow effect ===== */
+.project-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Floating animation for hero visual ===== */
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ===== Hero gradient overlay ===== */
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 80% at 50% -20%, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+}
+
+/* ===== Terminal-style code block ===== */
+.terminal {
+  background: #0d0d1a;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-header {
+  background: rgba(99, 102, 241, 0.08);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 12px 12px 0 0;
+}
+
+/* ===== Theme transition ===== */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* Override for elements that shouldn't transition colors */
+.no-color-transition,
+.no-color-transition *,
+svg,
+svg * {
+  transition: none !important;
+}
