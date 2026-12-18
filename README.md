@@ -1,32 +1,6 @@
 # 👨‍💻 Akash Baraskar | Personal Portfolio
 
-```{=html}
-<p align="center">
-```
-
-`<strong>`{=html}A Modern, Responsive \& Production-Ready Developer
-Portfolio`</strong>`{=html} `<br/>`{=html} Showcasing my technical
-skills, projects, certifications, and professional journey.
-
-```{=html}
-</p>
-```
-
-```{=html}
-<p align="center">
-```
-
-`<img src="https://img.shields.io/badge/React-19-61DAFB?logo=react\&logoColor=black" alt="React 19" />`{=html}
-`<img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite\&logoColor=white" alt="Vite 8" />`{=html}
-`<img src="https://img.shields.io/badge/Tailwind\_CSS-3-06B6D4?logo=tailwindcss\&logoColor=white" alt="Tailwind CSS 3" />`{=html}
-`<img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript\&logoColor=black" alt="JavaScript ES6+" />`{=html}
-`<img src="https://img.shields.io/badge/Status-Active-success" alt="Project status active" />`{=html}
-
-```{=html}
-</p>
-```
-
-\---
+## 
 
 ## 📌 Table of Contents
 
@@ -65,11 +39,11 @@ modern user experience.
 * Contact section.
 * Dark and Light theme support.
 
-\---
+
 
 ## ✨ Features
 
-\---
+
 
 Feature                             Description
 
@@ -184,7 +158,7 @@ Make sure you have the following installed:
 ### 1\. Clone the Repository
 
 ``` bash
-git clone <YOUR\_GITHUB\_REPOSITORY\_URL>
+git clone <YOUR\\\_GITHUB\\\_REPOSITORY\\\_URL>
 ```
 
 ### 2\. Navigate to the Project
@@ -257,8 +231,8 @@ Example project object:
   description: "Brief project description",
   longDescription: "Detailed project explanation",
   category: "Full Stack",
-  tags: \["React", "Node.js", "MongoDB"],
-  features: \["Feature 1", "Feature 2"],
+  tags: \\\["React", "Node.js", "MongoDB"],
+  features: \\\["Feature 1", "Feature 2"],
   status: "Completed",
   github: "https://github.com/username/project",
   demo: "https://yourapp.com",
@@ -428,26 +402,5 @@ B.Tech --- Computer Science and Information Technology
 
 * **GitHub:** https://github.com/akashbaraskar
 * **LinkedIn:** https://www.linkedin.com/in/akash-baraskar-12875323b/
-
-\---
-
-## 📄 License
-
-No open-source license has been specified for this project yet. Add a
-`LICENSE` file if you decide to distribute the project under a
-particular license.
-
-\---
-
-```{=html}
-<p align="center">
-```
-
-⭐ If you like this project, consider giving it a star!
-`<br/>`{=html}`<br/>`{=html} `<strong>`{=html}Built with ❤️ by Akash
-Baraskar`</strong>`{=html}
-
-```{=html}
-</p>
-```
+* 
 
