@@ -1,5 +1,23 @@
 # 👨‍💻 Akash Baraskar | Personal Portfolio
 
+
+
+
+
+A Modern, Responsive \& Production-Ready Developer Portfolio
+
+
+
+Showcasing my skills, projects, certifications, and journey as a developer.
+
+
+
+Technologies: React 19 | Vite 8 | Tailwind CSS 3 | JavaScript ES6+
+
+
+
+Project Status: Active
+
 ## 
 
 ## 📌 Table of Contents
@@ -73,11 +91,9 @@ fallback.
 
 Scroll Progress                     Visual indicator of page scrolling.
 
-Smooth Animations                   Motion effects powered by Framer
-Motion.
----
 
-\---
+
+
 
 ## 🛠️ Tech Stack
 
